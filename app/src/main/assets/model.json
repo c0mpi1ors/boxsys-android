@@ -1,0 +1,429 @@
+[ {
+        "name":"JU001",
+        "type": "group",
+        "width": 640,
+        "height": 202,
+        "blocks": [
+            {
+                "name":"button",
+                "map":"background",
+                "position": [
+                    0,
+                    0,
+                    640,
+                    202
+                ],
+                "parameters":{
+                    "imageURL":"image"
+                }
+            },
+            {
+                "name":"button",
+                "map":"left",
+                "position":[
+                    0,
+                    20,
+                    212,
+                    182
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTAD001",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name": "button",
+                "map":"center",
+                "position": [
+                    213,
+                    20,
+                    214,
+                    182
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL": "url",
+                    "trackId":"JRTAD002",
+                    "trackName": "trackName"
+                }
+            },
+            {
+                "name": "button",
+                "map":"right",
+                "position": [
+                    428,
+                    20,
+                    212,
+                    182
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL": "url",
+                    "trackId":"JRTAD003",
+                    "trackName": "trackName"
+                }
+            }
+        ]
+    },
+
+    {
+        "name":"JU002",
+        "type": "group",
+        "width": 320,
+        "height": 152,
+        "blocks": [
+            {
+                "name":"button",
+                "map":"background",
+                "position": [
+                    0,
+                    0,
+                    320,
+                    152
+                ],
+                "parameters":{
+                    "imageURL":"image"
+                }
+            },
+            {
+                "name":"button",
+                "map":"left",
+                "position": [
+                    12,
+                    12,
+                    128,
+                    128
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD001",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"right_top",
+                "position": [
+                    148,
+                    12,
+                    160,
+                    60
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD002",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"right_buttom",
+                "position": [
+                    148,
+                    80,
+                    160,
+                    60
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD003",
+                    "trackName":"trackName"
+                }
+            }
+        ]
+    },
+    {
+        "name":"JU003",
+        "type": "group",
+        "width": 320,
+        "height":62,
+        "blocks": [
+            {
+                "name":"button",
+                "map":"background",
+                "position": [
+                    0,
+                    0,
+                    320,
+                    62
+                ],
+                "parameters":{
+                    "imageURL":"image"
+                }
+            },
+            {
+                "name":"button",
+                "map":"c1",
+                "position": [
+                    0,
+                    0,
+                    80,
+                    52
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD001",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"c2",
+                "position": [
+                    80,
+                    0,
+                    80,
+                    52
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD002",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"c3",
+                "position": [
+                    160,
+                    0,
+                    80,
+                    52
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD003",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"c4",
+                "position": [
+                    240,
+                    0,
+                    80,
+                    52
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD003",
+                    "trackName":"trackName"
+                }
+            }
+        ]
+    },
+    {
+        "name":"category_today",
+        "type": "group",
+        "width": 320,
+        "height": 199,
+        "blocks": [
+            {
+                "name":"button",
+                "map":"background",
+                "position": [
+                    0,
+                    10.5,
+                    320,
+                    179
+                ],
+                "parameters":{
+                    "imageURL":"image"
+                }
+            },
+            {
+                "name":"button",
+                "map":"ct_tc1",
+                "position": [
+                    0,
+                    45,
+                    80,
+                    72
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD001",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"ct_tc2",
+                "position": [
+                    80,
+                    45,
+                    80,
+                    72
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD002",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"ct_tc3",
+                "position": [
+                    160,
+                    45,
+                    80,
+                    72
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD003",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"ct_tc4",
+                "position": [
+                    240,
+                    45,
+                    80,
+                    72
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD003",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"ct_bc1",
+                "position": [
+                    0,
+                    116,
+                    80,
+                    72
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD003",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"ct_bc2",
+                "position": [
+                    80,
+                    116,
+                    80,
+                    72
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD003",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"ct_bc3",
+                "position": [
+                    160,
+                    116,
+                    80,
+                    72
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD003",
+                    "trackName":"trackName"
+                }
+            },
+            {
+                "name":"button",
+                "map":"ct_bc4",
+                "position": [
+                    240,
+                    116,
+                    80,
+                    72
+                ],
+                "parameters":{
+                    "imageURL":"image",
+                    "htmlURL":"url",
+                    "trackId":"JRTBD003",
+                    "trackName":"trackName"
+                }
+            }
+        ]
+    },
+    {
+        "name":"zdq",
+        "type":"zdq",
+        "width":320,
+        "height":262.5,
+        "top":10,
+        "bottom":0,
+        "left":0,
+        "right":0
+    },
+    {
+        "name":"banner_today",
+        "type":"banner",
+        "source":1
+    },
+    {
+        "name":"banner_life",
+        "type":"banner",
+        "source":2
+    },
+    {
+        "name":"Today",
+        "type": "array",
+        "blocks": [
+           {
+                "name":"JU003",
+                "map":"brand3"
+            },
+            {
+                "name":"JU001",
+                "map":"brand1"
+            },
+            {
+                "name":"JU002",
+                "map":"brand2"
+            },
+            {
+                "name":"zdq"
+            },
+            {
+                "name":"category_today",
+                "map":"category_today_data"
+            }
+        ]
+    },
+    {
+        "name":"Life",
+        "type": "array",
+        "blocks": [
+            {
+                "name":"JU002",
+                "map":"brand1"
+            }
+        ]
+    }
+]

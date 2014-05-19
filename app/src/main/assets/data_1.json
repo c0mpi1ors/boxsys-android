@@ -1,0 +1,22 @@
+{
+    "brand1": {
+        "background": {
+            "image": "http://gtms04.alicdn.com/tps/i4/T1gahMFBXbXXbfP_gr-640-304.png"
+        },
+        "left": {
+            "image": "http://gtms03.alicdn.com/tps/i3/T1XXqqFyBfXXcW27rz-256-256.png",
+            "url": "http://ju.taobao.com/m/jusp/shenghuohuishengxian/mtp.htm?spm=0.0.0.0.fCSiLq",
+            "trackName": "cyms_餐饮美食card活动"
+        },
+        "right_top": {
+            "image": "http://gtms03.alicdn.com/tps/i3/T1pS13FAXaXXa3ZNUo-320-120.png",
+            "url": "http://ju.taobao.com/m/jusp/dy2014/mtp.htm?spm=0.0.0.0.Fakexz",
+            "trackName": "dy2014_聚划算生活团电影"
+        },
+        "right_buttom": {
+            "image": "http://gtms04.alicdn.com/tps/i4/T13GVTFtpZXXa3ZNUo-320-120.png",
+            "url": "http://ju.taobao.com/m/jusp/etsy2014/mtp.htm?spm=0.0.0.0.gyX98v",
+            "trackName": "etsy_聚划算生活团儿童摄影"
+        }
+    }
+}

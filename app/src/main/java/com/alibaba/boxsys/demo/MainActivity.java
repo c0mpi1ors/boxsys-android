@@ -14,6 +14,8 @@ import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.SimpleAdapter;
 
+import com.alibaba.boxsys2.engine.BoxSys;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,10 +28,43 @@ public class MainActivity extends ActionBarActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        BoxSys.initBoxSys(this.getApplication(), 100);
+
         if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
-                    .add(R.id.container, new PlaceholderFragment())
+
+            switchContent(null, new PlaceholderFragment());
+        }
+    }
+
+    // call stack
+    List<Fragment> callStack = new ArrayList<Fragment>();
+
+    public void switchContent(Fragment from, Fragment to) {
+
+        if (from != null)
+            callStack.add(from);
+
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.container, to)
+                .commit();
+    }
+
+    @Override
+    public void onBackPressed() {
+//        super.onBackPressed();
+
+        if (callStack.size()>0) {
+
+            Fragment fragment = callStack.get(callStack.size()-1);
+            callStack.remove(callStack.size()-1);
+
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.container, fragment)
                     .commit();
+        } else  {
+            super.onBackPressed(); // quit app
         }
     }
 
@@ -82,7 +117,9 @@ public class MainActivity extends ActionBarActivity {
                 @Override
                 public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
 
-                    
+                    if (i == 0) {
+                        switchFragment(new BoxsysFragment());
+                    }
                 }
             });
 
@@ -92,15 +129,25 @@ public class MainActivity extends ActionBarActivity {
         private List getData(){
 
             ArrayList<HashMap<String, Object>> listItem = new ArrayList<HashMap<String, Object>>();
-            for(int i=0;i<10;i++)
-            {
-                HashMap<String, Object> map = new HashMap<String, Object>();
-                map.put("ItemImage", R.drawable.i1);
-                map.put("ItemTitle", "Level "+i);
-                listItem.add(map);
-            }
+            HashMap<String, Object> map = new HashMap<String, Object>();
+            map.put("ItemImage", R.drawable.i1);
+            map.put("ItemTitle", "Simple Boxsys Layout");
+            listItem.add(map);
 
             return listItem;
+        }
+
+        private void switchFragment(Fragment fragment) {
+
+            if (getActivity() == null){
+                return;
+            }
+
+            if (getActivity() instanceof MainActivity) {
+
+                MainActivity ma = (MainActivity) getActivity();
+                ma.switchContent(this, fragment);
+            }
         }
     }
 
