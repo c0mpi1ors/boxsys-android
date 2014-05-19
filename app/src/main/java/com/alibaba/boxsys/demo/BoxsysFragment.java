@@ -55,8 +55,8 @@ public class BoxsysFragment extends Fragment implements IBoxSysHandler {
             JSONTokener jsonParser2 = new JSONTokener(sdata);
             JSONObject obj2 = (JSONObject) jsonParser2.nextValue();
             Map sBoxsysData = JsonMapper.json2map(obj2);
-            BoxSys.removeBox("Today", "TODAY");
-            BoxSys.loadBox("Today",
+            BoxSys.removeBox("Life", "TODAY");
+            BoxSys.loadBox("Life",
                     "TODAY",
                     sBoxsysData,
                     getResources().getDisplayMetrics().widthPixels,
