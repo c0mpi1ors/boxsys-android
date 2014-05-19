@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/Boxsys/Boxsys.iml" filepath="$PROJECT_DIR$/Boxsys/Boxsys.iml" />
+      <module fileurl="file://$PROJECT_DIR$/BoxsysForAndroid_2.0.iml" filepath="$PROJECT_DIR$/BoxsysForAndroid_2.0.iml" />
+      <module fileurl="file://$PROJECT_DIR$/app/app.iml" filepath="$PROJECT_DIR$/app/app.iml" />
+    </modules>
+  </component>
+</project>
+
