@@ -12,6 +12,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * [name]
@@ -24,9 +26,6 @@ public class RemoteImageView extends ImageView {
 
     private final String TAG = RemoteImageView.class.getName();
 
-    // 图片数据（通过加载而得）
-    private byte[] data;
-
     // 要加载的图片URL
     private String url;
 
@@ -34,7 +33,8 @@ public class RemoteImageView extends ImageView {
 
         @Override
         public void handleMessage(Message msg) {
-            Bitmap bitmap = BitmapFactory.decodeByteArray(data, 0, data.length);
+
+            Bitmap bitmap = (Bitmap)msg.obj;
             setImageBitmap(bitmap);
         }
     };
@@ -43,20 +43,36 @@ public class RemoteImageView extends ImageView {
         super(context);
     }
 
+    static Map<String, Bitmap> imagePool = new HashMap<String, Bitmap>();
+
     /**
      * 异步加载图片
      *
      * @param url        加载的图片URL
      */
     private void loadImageData(final String url) {
+
         new Thread(){
             @Override
             public void run() {
-                data = getByteByUrl(url);
-                if (data!=null){
+
+                Bitmap bitmap = imagePool.get(url);
+                if (bitmap == null) {
+                    byte[] data = getByteByUrl(url);
+                    if (data!=null){
+                        bitmap = BitmapFactory.decodeByteArray(data, 0, data.length);
+                        if (bitmap!=null) {
+                            imagePool.put(url, bitmap);
+                        }
+                    }
+                }
+
+                if (bitmap!=null) {
                     Message msg = handler.obtainMessage(1);
+                    msg.obj = bitmap;
                     handler.sendMessage(msg);
                 }
+
             }
         }.start();
     }

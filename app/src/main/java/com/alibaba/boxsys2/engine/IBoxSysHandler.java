@@ -1,5 +1,6 @@
 package com.alibaba.boxsys2.engine;
 
+import android.app.Application;
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
@@ -39,4 +40,10 @@ public interface IBoxSysHandler {
      * 通知刷新外部
      */
     void update(View rect);
+
+    /**
+     * 请求获取app
+     * @return
+     */
+    Application getBoxSysApp();
 }

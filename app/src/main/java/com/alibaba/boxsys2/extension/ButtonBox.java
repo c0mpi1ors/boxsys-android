@@ -101,6 +101,16 @@ public class ButtonBox extends Box implements View.OnClickListener {
         }
     }
 
+    @Override
+    public void onDestroy() {
+
+        if(this.boxView != null){
+            this.boxView.setOnClickListener(null);
+        }
+
+        super.onDestroy();
+    }
+
 //    /**
 //     * 异步加载远程图片VIEW
 //     *

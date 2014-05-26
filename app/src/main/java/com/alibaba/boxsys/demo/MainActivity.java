@@ -28,21 +28,21 @@ public class MainActivity extends ActionBarActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        BoxSys.initBoxSys(this.getApplication(), 100);
-
         if (savedInstanceState == null) {
-
             switchContent(null, new PlaceholderFragment());
         }
     }
 
-    // call stack
-    List<Fragment> callStack = new ArrayList<Fragment>();
+    private DemoApplication getDemoApplication() {
+
+        DemoApplication application = (DemoApplication)this.getApplication();
+        return application;
+    }
 
     public void switchContent(Fragment from, Fragment to) {
 
         if (from != null)
-            callStack.add(from);
+            getDemoApplication().callStack.add(from);
 
         getSupportFragmentManager()
                 .beginTransaction()
@@ -53,6 +53,8 @@ public class MainActivity extends ActionBarActivity {
     @Override
     public void onBackPressed() {
 //        super.onBackPressed();
+
+        List<Fragment> callStack = getDemoApplication().callStack;
 
         if (callStack.size()>0) {
 
@@ -118,7 +120,14 @@ public class MainActivity extends ActionBarActivity {
                 public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
 
                     if (i == 0) {
-                        switchFragment(new BoxsysFragment());
+                        BoxsysFragment fragment = new BoxsysFragment("Life", "data_1.json");
+                        switchFragment(fragment);
+                    } else if (i == 1) {
+                        BoxsysFragment fragment = new BoxsysFragment("SimpleTableDemo", "data_2.json");
+                        switchFragment(fragment);
+                    } else if (i == 2) {
+                        PullToRefreshBoxsysFragment fragment = new PullToRefreshBoxsysFragment("PullToRefreshTableDemo", "data_table_1.json", "");
+                        switchFragment(fragment);
                     }
                 }
             });
@@ -130,8 +139,19 @@ public class MainActivity extends ActionBarActivity {
 
             ArrayList<HashMap<String, Object>> listItem = new ArrayList<HashMap<String, Object>>();
             HashMap<String, Object> map = new HashMap<String, Object>();
+
             map.put("ItemImage", R.drawable.i1);
-            map.put("ItemTitle", "Simple Boxsys Layout");
+            map.put("ItemTitle", "Simple Array Layout");
+            listItem.add(map);
+
+            map = new HashMap<String, Object>();
+            map.put("ItemImage", R.drawable.i1);
+            map.put("ItemTitle", "Simple Table Layout");
+            listItem.add(map);
+
+            map = new HashMap<String, Object>();
+            map.put("ItemImage", R.drawable.i1);
+            map.put("ItemTitle", "PullToRefresh Table Layout");
             listItem.add(map);
 
             return listItem;

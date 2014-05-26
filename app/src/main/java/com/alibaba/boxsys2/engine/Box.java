@@ -39,7 +39,7 @@ public class Box {
     protected Map dataMap;
 
     // View对象，需要子类里实现
-    protected View boxView = null;
+    public View boxView = null;
 
     // android特有的View对象标记，唯一的，用于事件等地方。
     static int ids = 1;
@@ -108,7 +108,8 @@ public class Box {
         // 从父容器里删除
         ViewGroup p = (ViewGroup) boxView.getParent();
         if (p != null) {
-            p.removeAllViewsInLayout();
+            p.removeView(boxView);
+            //p.removeAllViewsInLayout();
         }
 
         // 加入新的父容器
@@ -154,6 +155,40 @@ public class Box {
             // 通知最外部控制器需要刷新
             this.handler.update(this.boxView);
         }
+    }
+
+    /**
+     * 外部Activity/Fragment发生暂停
+     */
+    public void onPause() {
+
+    }
+
+    /**
+     * 外部Activity/Fragment发生恢复
+     */
+    public void onResume() {
+
+    }
+
+    /**
+     * 外部Activity/Fragment发生删除操作
+     */
+    public void onDestroy() {
+
+        if (this.boxView!=null) {
+
+            // 从父容器里删除
+            ViewGroup p = (ViewGroup) boxView.getParent();
+            if (p != null) {
+                p.removeView(boxView);
+            }
+        }
+        this.boxView = null;
+        this.dataMap = null;
+        this.father = null;
+        this.handler = null;
+        this.model = null;
     }
 
 }

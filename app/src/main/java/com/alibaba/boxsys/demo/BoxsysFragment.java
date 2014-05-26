@@ -1,5 +1,6 @@
 package com.alibaba.boxsys.demo;
 
+import android.app.Application;
 import android.content.Context;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
@@ -37,8 +38,27 @@ public class BoxsysFragment extends Fragment implements IBoxSysHandler {
 
     private LinearLayout mBoxSysLayout = null;
 
+    public BoxsysFragment() {
+        super();
+    }
+
+    public BoxsysFragment(String modelName, String dataFileName) {
+        super();
+
+        Bundle bundle = new Bundle();
+        bundle.putString("modelName", modelName);
+        bundle.putString("dataFileName", dataFileName);
+
+        this.setArguments(bundle);
+    }
+
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+
+        Bundle bundle = this.getArguments();
+        String modelName = bundle.getString("modelName");
+        String dataFileName = bundle.getString("dataFileName");
 
         View rootView = inflater.inflate(R.layout.simple_boxsys, container, false);
 
@@ -51,22 +71,21 @@ public class BoxsysFragment extends Fragment implements IBoxSysHandler {
             List<Map> sBoxsysModel = JsonMapper.json2List(obj1);
             BoxSys.loadModel(sBoxsysModel);
 
-            String sdata = getFromAssets("data_1.json");
+            String sdata = getFromAssets(dataFileName);
             JSONTokener jsonParser2 = new JSONTokener(sdata);
             JSONObject obj2 = (JSONObject) jsonParser2.nextValue();
             Map sBoxsysData = JsonMapper.json2map(obj2);
-            BoxSys.removeBox("Life", "TODAY");
-            BoxSys.loadBox("Life",
-                    "TODAY",
+            BoxSys.removeBox(modelName, modelName);
+            BoxSys.loadBox(modelName,
+                    modelName,
                     sBoxsysData,
                     getResources().getDisplayMetrics().widthPixels,
-                    0,
+                    getResources().getDisplayMetrics().heightPixels,
                     this);
 
         } catch (JSONException e) {
             e.printStackTrace();
         }
-
 
         return rootView;
     }
@@ -105,5 +124,10 @@ public class BoxsysFragment extends Fragment implements IBoxSysHandler {
     @Override
     public void update(View rect) {
 
+    }
+
+    @Override
+    public Application getBoxSysApp() {
+        return getActivity().getApplication();
     }
 }

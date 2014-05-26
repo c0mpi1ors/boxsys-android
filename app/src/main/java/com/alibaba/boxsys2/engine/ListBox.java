@@ -24,4 +24,48 @@ public class ListBox extends Box {
 
         return super.load(dataMap, x, y, width, height, handler, model);
     }
+
+    @Override
+    public void onPause() {
+
+        if (this.subBoxList!=null) {
+
+            for (Box box : this.subBoxList) {
+
+                box.onPause();
+            }
+        }
+
+        super.onPause();
+    }
+
+    @Override
+    public void onResume() {
+
+        if (this.subBoxList!=null) {
+
+            for (Box box : this.subBoxList) {
+
+                box.onResume();
+            }
+        }
+
+        super.onResume();
+    }
+
+    @Override
+    public void onDestroy() {
+
+        if (this.subBoxList!=null) {
+
+            for (Box box : this.subBoxList) {
+
+                box.onDestroy();
+            }
+
+            subBoxList.clear();
+        }
+
+        super.onDestroy();
+    }
 }

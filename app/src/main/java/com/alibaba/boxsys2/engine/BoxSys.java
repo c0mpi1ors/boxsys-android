@@ -11,6 +11,10 @@ import com.alibaba.boxsys2.extension.ButtonBox;
 import com.alibaba.boxsys2.extension.ButtonBoxModel;
 import com.alibaba.boxsys2.extension.GroupBox;
 import com.alibaba.boxsys2.extension.GroupBoxModel;
+import com.alibaba.boxsys2.extension.PullToRefreshTableBox;
+import com.alibaba.boxsys2.extension.PullToRefreshTableBoxModel;
+import com.alibaba.boxsys2.extension.TableBox;
+import com.alibaba.boxsys2.extension.TableBoxModel;
 
 
 import java.util.HashMap;
@@ -180,6 +184,8 @@ public class BoxSys {
         BoxSys.register("button", ButtonBoxModel.class, ButtonBox.class);
         BoxSys.register("group", GroupBoxModel.class, GroupBox.class);
         BoxSys.register("array", ArrayBoxModel.class, ArrayBox.class);
+        BoxSys.register("table", TableBoxModel.class, TableBox.class);
+        BoxSys.register("pulltorefreshtable", PullToRefreshTableBoxModel.class, PullToRefreshTableBox.class);
 
         Log.e("Boxsys2", "注册完成");
     }
@@ -416,7 +422,9 @@ public class BoxSys {
             switch(msg.what) {
                 case MSG_UITHREAD_START:
                     Box box = (Box)msg.obj;
-                    box.update(true);
+                    if (box!=null) { // add by Evan Joe, Why box can be null?
+                        box.update(true);
+                    }
             }
         }
     };
@@ -434,6 +442,35 @@ public class BoxSys {
         instance.internalLock.unlock();
     }
 
+    /**
+     * boxsys 需要销毁的东西
+     */
+    public static void destroyHandler(String key) {
+
+        instance.internalLock.lock();
+
+        // 释放缓存
+        instance.boxCache.clearHandler(key);
+
+        instance.internalLock.unlock();
+    }
+
+    /**
+     * boxsys 需要销毁的东西
+     */
+    public static void destroy() {
+
+        instance.internalLock.lock();
+
+        // 释放缓存
+        instance.boxCache.clearAll();
+
+        // 释放锁
+
+        // 释放
+
+        instance.internalLock.unlock();
+    }
 
 
 }

@@ -44,14 +44,20 @@ class BoxCache {
          * @param boxName
          */
         public void clear(String boxName) {
-            boxNameCache.remove(boxName);
+            Box box = boxNameCache.get(boxName);
+            if (box!=null) {
+                box.onDestroy();
+                boxNameCache.remove(boxName);
+            }
         }
 
         /**
          * 清除所有数据
          */
         public void clearAll() {
-            boxNameCache.clear();
+            for (String boxName : boxNameCache.keySet()) {
+                clear(boxName);
+            }
         }
     }
 
@@ -115,6 +121,8 @@ class BoxCache {
      * 缓存所有缓存数据
      */
     public void clearAll() {
-        handlerCache.clear();
+        for (String key : handlerCache.keySet()) {
+            clearHandler(key);
+        }
     }
 }

@@ -425,5 +425,20 @@
                 "map":"brand1"
             }
         ]
+    },
+    {
+         "name":"SimpleTableDemo",
+         "type":"table",
+         "body":"JU002",
+         "bodyMap":"items"
+    },
+    {
+         "name":"PullToRefreshTableDemo",
+         "type":"pulltorefreshtable",
+         "body":"JU002",
+         "bodyRequest": {
+            "query":"data_table_1.json",
+            "map":"items"
+         }
     }
 ]
